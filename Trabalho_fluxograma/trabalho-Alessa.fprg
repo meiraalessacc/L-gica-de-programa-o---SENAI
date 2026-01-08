@@ -1,0 +1,62 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="trabalho"/>
+        <attribute name="authors" value="Pichau"/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2025-12-12 11:33:03 "/>
+        <attribute name="created" value="UGljaGF1O0RFU0tUT1AtNlUxUDJCMTsyMDI1LTEyLTEyOyIwMzowMzo0NSAiOzI4MDM="/>
+        <attribute name="edited" value="UGljaGF1O0RFU0tUT1AtNlUxUDJCMTsyMDI1LTEyLTEyOyIxMTozMzowMyAiOzU7MjkxMQ=="/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="nomeProfessor, nomeAluno, resposta, status" type="String" array="False" size=""/>
+            <declare name="nota1, nota2, media" type="Real" array="False" size=""/>
+            <declare name="totalProcessados, totalAprovados, totalReprovados" type="Integer" array="False" size=""/>
+            <output expression="&quot;Digite o nome do(a)professor(a):&quot;" newline="True"/>
+            <input variable="nomeProfessor"/>
+            <assign variable="totalProcessados" expression="0"/>
+            <assign variable="totalAprovados" expression="0"/>
+            <assign variable="totalReprovados" expression="0"/>
+            <output expression="&quot;Deseja registrar um novo aluno:&quot;" newline="True"/>
+            <input variable="resposta"/>
+            <while expression="resposta ==&quot;sim&quot; or resposta==&quot;SIM&quot; or resposta==&quot;S&quot;or resposta==&quot;s&quot;">
+                <output expression="&quot;Digite o nome do aluno:&quot;" newline="True"/>
+                <input variable="nomeAluno"/>
+                <output expression="&quot;Digite a primeira nota de &quot;&amp;nomeAluno" newline="True"/>
+                <input variable="nota1"/>
+                <while expression="nota1&lt;0 or nota1&gt;10">
+                    <output expression="&quot;Nota inv&#225;lida , digite novamente&quot;" newline="True"/>
+                </while>
+                <output expression="&quot;Digite a segunda  nota de &quot;&amp;nomeAluno" newline="True"/>
+                <input variable="nota2"/>
+                <while expression="nota2&lt;0 or nota2&gt;10">
+                    <output expression="&quot;Nota inv&#225;lida , digite novamente&quot;" newline="True"/>
+                </while>
+                <assign variable="media" expression="(nota1+nota2)/2"/>
+                <if expression="media&gt;=7">
+                    <then>
+                        <assign variable="status" expression="&quot;APROVADO&quot;"/>
+                        <assign variable="totalAprovados" expression="totalAprovados+1"/>
+                        <output expression="&quot;Aluno(a)&quot;&amp;nomeAluno&amp;&quot; foi APROVADO(A)!&quot;" newline="True"/>
+                    </then>
+                    <else>
+                        <assign variable="status" expression="&quot;REPROVADO&quot;"/>
+                        <assign variable="totalReprovados" expression="totalReprovados+1"/>
+                        <output expression="&quot;Aluno(a)&quot;&amp;nomeAluno&amp;&quot; foi REPROVADO(A)!&quot;" newline="True"/>
+                    </else>
+                </if>
+                <assign variable="totalProcessados" expression="totalProcessados+1"/>
+                <output expression="&quot;Deseja registrar um novo aluno&quot;" newline="True"/>
+                <input variable="resposta"/>
+            </while>
+            <output expression="&quot;-----------Relat&#243;rio final---------&quot;" newline="True"/>
+            <output expression="&quot;Professor(a):&quot;&amp;nomeProfessor" newline="True"/>
+            <output expression="&quot;Total de alunos processados:&quot;&amp;totalProcessados" newline="True"/>
+            <output expression="&quot;Total de alunos aprovados:&quot;&amp;totalAprovados" newline="True"/>
+            <output expression="&quot;Total de alunos reprovados:&quot;&amp;totalReprovados" newline="True"/>
+            <output expression="&quot;Fim!Obrigada por utilizar nosso sistema!&quot;" newline="True"/>
+        </body>
+    </function>
+</flowgorithm>
